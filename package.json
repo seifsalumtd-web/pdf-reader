@@ -1,7 +1,7 @@
 {
-  "name": "bookshelf",
-  "version": "2.0.0",
-  "description": "Desktop Book Library and Reader",
+  "name": "pdf-reader",
+  "version": "2.0.0-beta.1",
+  "description": "Desktop PDF Reader with Ribbon UI",
   "type": "module",
   "main": "out/main/index.js",
   "scripts": {
@@ -33,19 +33,37 @@
     "typescript":           "^5.7.3"
   },
   "build": {
-    "appId": "com.bookshelf.desktop",
-    "productName": "Bookshelf",
+    "appId": "com.pdfreader.desktop",
+    "productName": "PDF Reader",
     "asar": true,
     "asarUnpack": ["**/*.node"],
     "directories": { "output": "dist" },
+    "icon": "resources/icon.ico",
     "files": [
       "out/**/*",
       "package.json"
     ],
     "npmRebuild": true,
     "extraMetadata": { "main": "out/main/index.js" },
-    "win":   { "target": "nsis"     },
-    "mac":   { "target": "dmg"      },
-    "linux": { "target": "AppImage" }
+    "win": {
+      "target": "nsis",
+      "icon": "resources/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "resources/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "resources/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "resources/icon.ico",
+      "uninstallerIcon": "resources/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
   }
 }

@@ -52,6 +52,7 @@ function buildMenu(): void {
 }
 
 function createWindow(): void {
+  const iconPath = join(__dirname, '../../resources/icon.ico')
   mainWin = new BrowserWindow({
     width: 1400,
     height: 900,
@@ -59,6 +60,7 @@ function createWindow(): void {
     minHeight: 600,
     backgroundColor: '#0f0f0f',
     show: false,
+    icon: iconPath,
     webPreferences: {
       preload: join(__dirname, '../preload/index.mjs'),
       contextIsolation: true,

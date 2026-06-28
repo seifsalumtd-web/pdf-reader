@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:;">
+  <title>PDF Reader</title>
+  <script type="module" src="./src/main.ts"></script>
+</head>
+<body>
+
+<div id="toolbar">
+  <button type="button" id="btn-open" title="Open PDF (Ctrl+O)">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+      <polyline points="13 2 13 9 20 9"/>
+    </svg>
+    Open PDF
+  </button>
+
+  <span id="filename"></span>
+
+  <div class="toolbar-sep"></div>
+
+  <div class="page-nav">
+    <button type="button" id="btn-prev" title="Previous page (←)" disabled>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+    <form id="page-form" autocomplete="off">
+      <input id="page-input" type="number" min="1" value="1" disabled title="Jump to page (Enter)">
+      <span id="page-total">/ —</span>
+    </form>
+    <button type="button" id="btn-next" title="Next page (→)" disabled>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="toolbar-sep"></div>
+
+  <div class="zoom-controls">
+    <button type="button" id="btn-zoom-out" title="Zoom out (−)" disabled>−</button>
+    <span id="zoom-level">100%</span>
+    <button type="button" id="btn-zoom-in" title="Zoom in (+)" disabled>+</button>
+  </div>
+
+  <div class="toolbar-sep"></div>
+
+  <button type="button" id="btn-fit-width" title="Fit to width (W)" disabled>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 9l-5 3 5 3M16 9l5 3-5 3"/><line x1="3" y1="12" x2="21" y2="12"/>
+    </svg>
+  </button>
+  <button type="button" id="btn-fit-page" title="Fit to page (F)" disabled>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 3h6v6M9 21H3v-6"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+    </svg>
+  </button>
+
+  <div class="toolbar-sep"></div>
+
+  <button type="button" id="btn-rotate" title="Rotate clockwise (R)" disabled>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="23 4 23 10 17 10"/>
+      <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+    </svg>
+  </button>
+</div>
+
+<div id="tab-bar"></div>
+
+<div id="viewer">
+  <div id="drop-hint">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+      <polyline points="13 2 13 9 20 9"/>
+    </svg>
+    <p>Drop a PDF here</p>
+    <p>or click <strong>Open PDF</strong></p>
+  </div>
+  <canvas id="pdf-canvas"></canvas>
+</div>
+
+</body>
+</html>

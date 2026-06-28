@@ -1,6 +1,8 @@
-import { app, BrowserWindow, ipcMain, dialog, Menu } from 'electron'
-import { join, basename } from 'path'
-import { readFileSync } from 'fs'
+import { app, BrowserWindow, ipcMain, dialog, Menu, shell } from 'electron'
+import { join, basename } from 'node:path'
+import { readFileSync } from 'node:fs'
+import { load, save } from './storage.js'
+import { scanFolder } from './scanner.js'
 
 const __dirname = import.meta.dirname
 
@@ -8,7 +10,8 @@ let mainWin: BrowserWindow | null = null
 
 async function openPdfDialog(): Promise<void> {
   const win = mainWin ?? BrowserWindow.getFocusedWindow()
-  const { canceled, filePaths } = await dialog.showOpenDialog(win!, {
+  if (!win) return
+  const { canceled, filePaths } = await dialog.showOpenDialog(win, {
     title: 'Open PDF',
     filters: [{ name: 'PDF Files', extensions: ['pdf'] }],
     properties: ['openFile'],
@@ -16,10 +19,7 @@ async function openPdfDialog(): Promise<void> {
   if (canceled || !filePaths.length) return
   const filePath = filePaths[0]
   const data = readFileSync(filePath)
-  win?.webContents.send('pdf:load', {
-    name: basename(filePath),
-    data: new Uint8Array(data),
-  })
+  win.webContents.send('pdf:load', { name: basename(filePath), path: filePath, data: new Uint8Array(data) })
 }
 
 function buildMenu(): void {
@@ -27,11 +27,10 @@ function buildMenu(): void {
     {
       label: 'File',
       submenu: [
-        {
-          label: 'Open PDF…',
-          accelerator: 'CmdOrCtrl+O',
-          click: () => openPdfDialog(),
-        },
+        { label: 'Open PDF…', accelerator: 'CmdOrCtrl+O', click: () => openPdfDialog() },
+        { label: 'Add Folder to Library…', accelerator: 'CmdOrCtrl+Shift+O', click: () => mainWin?.webContents.send('menu:add-folder') },
+        { type: 'separator' },
+        { label: 'Print…', accelerator: 'CmdOrCtrl+P', click: () => mainWin?.webContents.send('menu:print') },
         { type: 'separator' },
         { role: 'quit' },
       ],
@@ -39,6 +38,9 @@ function buildMenu(): void {
     {
       label: 'View',
       submenu: [
+        { label: 'Toggle Sidebar', accelerator: 'CmdOrCtrl+B', click: () => mainWin?.webContents.send('menu:toggle-sidebar') },
+        { label: 'Search in Document', accelerator: 'CmdOrCtrl+F', click: () => mainWin?.webContents.send('menu:search') },
+        { type: 'separator' },
         { role: 'reload' },
         { role: 'toggleDevTools' },
         { type: 'separator' },
@@ -51,11 +53,11 @@ function buildMenu(): void {
 
 function createWindow(): void {
   mainWin = new BrowserWindow({
-    width: 1280,
-    height: 860,
-    minWidth: 640,
-    minHeight: 480,
-    backgroundColor: '#111',
+    width: 1400,
+    height: 900,
+    minWidth: 800,
+    minHeight: 600,
+    backgroundColor: '#0f0f0f',
     show: false,
     webPreferences: {
       preload: join(__dirname, '../preload/index.mjs'),
@@ -78,10 +80,11 @@ function createWindow(): void {
 app.whenReady().then(() => {
   buildMenu()
 
-  // IPC: button "Open PDF" in toolbar
+  // ── PDF open dialog (toolbar button) ──
   ipcMain.handle('pdf:open', async () => {
     const win = mainWin ?? BrowserWindow.getFocusedWindow()
-    const { canceled, filePaths } = await dialog.showOpenDialog(win!, {
+    if (!win) return null
+    const { canceled, filePaths } = await dialog.showOpenDialog(win, {
       title: 'Open PDF',
       filters: [{ name: 'PDF Files', extensions: ['pdf'] }],
       properties: ['openFile'],
@@ -89,8 +92,35 @@ app.whenReady().then(() => {
     if (canceled || !filePaths.length) return null
     const filePath = filePaths[0]
     const data = readFileSync(filePath)
-    return { name: basename(filePath), data: new Uint8Array(data) }
+    return { name: basename(filePath), path: filePath, data: new Uint8Array(data) }
   })
+
+  // ── Open PDF by known path (from library / recent) ──
+  ipcMain.handle('pdf:open-path', (_e, filePath: string) => {
+    const data = readFileSync(filePath)
+    return { name: basename(filePath), path: filePath, data: new Uint8Array(data) }
+  })
+
+  // ── Library: folder picker ──
+  ipcMain.handle('library:add-folder', async () => {
+    const win = mainWin ?? BrowserWindow.getFocusedWindow()
+    if (!win) return null
+    const { canceled, filePaths } = await dialog.showOpenDialog(win, {
+      title: 'Add Folder to Library',
+      properties: ['openDirectory'],
+    })
+    return canceled || !filePaths.length ? null : filePaths[0]
+  })
+
+  // ── Library: scan folder for PDFs ──
+  ipcMain.handle('library:scan', (_e, folderPath: string) => scanFolder(folderPath))
+
+  // ── Persistent storage ──
+  ipcMain.handle('storage:load', (_e, key: string) => load(key))
+  ipcMain.handle('storage:save', (_e, key: string, data: any) => save(key, data))
+
+  // ── Shell ──
+  ipcMain.handle('shell:open-external', (_e, url: string) => shell.openExternal(url))
 
   createWindow()
 

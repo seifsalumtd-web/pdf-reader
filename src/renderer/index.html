@@ -11,243 +11,212 @@
 <body>
 <div id="app">
 
-  <!-- ══════════ SIDEBAR ══════════ -->
-  <aside id="sidebar">
-    <div id="sidebar-rail">
-      <button type="button" class="rail-btn active" data-panel="library" title="Library (Ctrl+B)">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-        </svg>
-      </button>
-      <button type="button" class="rail-btn" data-panel="toc" title="Table of Contents">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
-          <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
-        </svg>
-      </button>
-      <button type="button" class="rail-btn" data-panel="bookmarks" title="Bookmarks (Ctrl+D)">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
-        </svg>
-      </button>
-      <button type="button" class="rail-btn" data-panel="recent" title="Recent Files">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-        </svg>
-      </button>
-      <div class="rail-spacer"></div>
-      <button type="button" id="btn-collapse-sidebar" title="Collapse sidebar">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"/>
-        </svg>
-      </button>
-    </div>
+  <!-- ══ HOME SCREEN ══════════════════════════════════════════════════════ -->
+  <div id="home-screen">
 
-    <div id="sidebar-content">
+    <nav id="home-nav">
+      <div class="hn-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+        <span>PDF Reader</span>
+      </div>
 
-      <!-- Library -->
-      <div id="panel-library" class="sidebar-panel active">
-        <div class="panel-header">
-          <span class="panel-title">Library</span>
-          <div class="panel-actions">
-            <button type="button" id="btn-add-folder" title="Add folder">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </button>
-            <button type="button" id="btn-rescan" title="Rescan folders">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-              </svg>
-            </button>
+      <div class="hn-section">
+        <div class="hn-label">Browse</div>
+        <button type="button" class="hn-item active" data-home-view="all">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+          All PDFs
+        </button>
+        <button type="button" class="hn-item" data-home-view="favorites">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Favorites
+        </button>
+        <button type="button" class="hn-item" data-home-view="recent">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Recent
+        </button>
+      </div>
+
+      <div class="hn-section">
+        <div class="hn-label">Libraries</div>
+        <div id="hn-folders"></div>
+        <button type="button" class="hn-item hn-add" id="btn-hn-add-folder">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          Add Folder
+        </button>
+      </div>
+
+      <div class="hn-bottom">
+        <button type="button" id="btn-hn-theme" title="Toggle dark/light">
+          <span id="hn-icon-dark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+          <span id="hn-icon-light" class="hidden"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+          Theme
+        </button>
+      </div>
+    </nav>
+
+    <div id="home-body">
+      <div id="home-toolbar">
+        <h1 id="home-title">All PDFs</h1>
+        <div id="home-actions">
+          <button type="button" class="hbtn" id="btn-home-open" title="Open a PDF file">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+            Open PDF
+          </button>
+          <button type="button" class="hbtn" id="btn-home-add-folder" title="Add a folder to library">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+            Add Folder
+          </button>
+          <button type="button" class="hbtn" id="btn-home-rescan" title="Rescan all library folders">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            Rescan
+          </button>
+          <div class="htoolbar-sep"></div>
+          <div class="home-search-wrap">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="home-search" type="search" placeholder="Search PDFs…" autocomplete="off">
           </div>
-        </div>
-        <div class="lib-search-wrap">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="lib-search" type="search" placeholder="Search library…">
-        </div>
-        <div id="folder-chips"></div>
-        <div class="lib-toolbar">
-          <select id="lib-sort" title="Sort library by">
-            <option value="name">Name</option>
-            <option value="added">Date Added</option>
-            <option value="opened">Last Opened</option>
-            <option value="progress">Progress</option>
-            <option value="size">File Size</option>
+          <select id="home-sort" title="Sort by">
+            <option value="name">Sort: Name</option>
+            <option value="added">Sort: Added</option>
+            <option value="opened">Sort: Last Opened</option>
+            <option value="progress">Sort: Progress</option>
+            <option value="size">Sort: Size</option>
           </select>
         </div>
-        <div id="library-grid"></div>
       </div>
-
-      <!-- TOC -->
-      <div id="panel-toc" class="sidebar-panel">
-        <div class="panel-header"><span class="panel-title">Contents</span></div>
-        <div id="toc-tree"><p class="empty-msg">Open a PDF to see its table of contents.</p></div>
-      </div>
-
-      <!-- Bookmarks -->
-      <div id="panel-bookmarks" class="sidebar-panel">
-        <div class="panel-header">
-          <span class="panel-title">Bookmarks</span>
-          <button type="button" id="btn-add-bookmark" title="Bookmark this page">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </button>
-        </div>
-        <div id="bookmarks-list"><p class="empty-msg">No bookmarks yet.</p></div>
-      </div>
-
-      <!-- Recent -->
-      <div id="panel-recent" class="sidebar-panel">
-        <div class="panel-header"><span class="panel-title">Recent Files</span></div>
-        <div id="recent-list"><p class="empty-msg">No recent files.</p></div>
-      </div>
-
-    </div>
-  </aside>
-
-  <!-- ══════════ MAIN AREA ══════════ -->
-  <div id="main">
-
-    <!-- Toolbar -->
-    <div id="toolbar">
-      <button type="button" id="btn-open" title="Open PDF (Ctrl+O)">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/>
-        </svg>
-        Open PDF
-      </button>
-
-      <div class="tb-sep"></div>
-
-      <!-- Page Navigation -->
-      <div class="page-nav">
-        <button type="button" id="btn-first" title="First page" disabled>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="11 17 5 12 11 7"/><line x1="19" y1="17" x2="19" y2="7"/></svg>
-        </button>
-        <button type="button" id="btn-prev" title="Previous page (←)" disabled>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <form id="page-form" autocomplete="off">
-          <input id="page-input" type="number" min="1" value="1" disabled title="Go to page (Enter)">
-          <span id="page-total">/ —</span>
-        </form>
-        <button type="button" id="btn-next" title="Next page (→)" disabled>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-        <button type="button" id="btn-last" title="Last page" disabled>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 17 19 12 13 7"/><line x1="5" y1="17" x2="5" y2="7"/></svg>
-        </button>
-      </div>
-
-      <div class="tb-sep"></div>
-
-      <!-- Zoom -->
-      <div class="zoom-controls">
-        <button type="button" id="btn-zoom-out" title="Zoom out (−)" disabled>−</button>
-        <span id="zoom-level">100%</span>
-        <button type="button" id="btn-zoom-in" title="Zoom in (+)" disabled>+</button>
-        <button type="button" id="btn-zoom-actual" title="Actual size (100%)" disabled>1:1</button>
-        <button type="button" id="btn-fit-width" title="Fit to width (W)" disabled>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8 9l-5 3 5 3M16 9l5 3-5 3"/><line x1="3" y1="12" x2="21" y2="12"/>
-          </svg>
-        </button>
-        <button type="button" id="btn-fit-page" title="Fit to page (F)" disabled>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M15 3h6v6M9 21H3v-6"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="tb-sep"></div>
-
-      <!-- Tools -->
-      <button type="button" id="btn-rotate" title="Rotate clockwise (R)" disabled>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-        </svg>
-      </button>
-
-      <div class="tb-sep"></div>
-
-      <button type="button" id="btn-search-toggle" title="Search in document (Ctrl+F)" disabled>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-      </button>
-
-      <button type="button" id="btn-bookmark-page" title="Bookmark this page (Ctrl+D)" disabled>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
-        </svg>
-      </button>
-
-      <div class="tb-flex-spacer"></div>
-
-      <button type="button" id="btn-fullscreen" title="Toggle full screen (F11)">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
-        </svg>
-      </button>
-      <button type="button" id="btn-theme" title="Toggle dark/light mode">
-        <svg id="icon-theme-dark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-        <svg id="icon-theme-light" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
-          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-        </svg>
-      </button>
+      <div id="home-grid"></div>
     </div>
 
-    <!-- Tab Bar -->
+  </div><!-- /#home-screen -->
+
+  <!-- ══ READER SCREEN ════════════════════════════════════════════════════ -->
+  <div id="reader-screen" class="hidden annot-mode-select">
+
+    <!-- Ribbon -->
+    <div id="ribbon">
+      <div id="ribbon-tab-row"><!-- built by JS --></div>
+      <div id="ribbon-content"><!-- built by JS --></div>
+    </div>
+
+    <!-- Document tab bar -->
     <div id="tab-bar"></div>
 
-    <!-- Search Bar (hidden by default) -->
+    <!-- Inline search bar -->
     <div id="search-bar" class="hidden">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="search-input" type="text" placeholder="Search in document…" autocomplete="off">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search in document…" autocomplete="off" spellcheck="false">
       <span id="search-status"></span>
-      <button type="button" id="btn-search-prev" title="Previous match">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
+      <button type="button" id="btn-search-prev" title="Previous match (Shift+Enter)">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
       </button>
-      <button type="button" id="btn-search-next" title="Next match">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      <button type="button" id="btn-search-next" title="Next match (Enter)">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <button type="button" id="btn-search-close" title="Close search (Esc)">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
     </div>
 
-    <!-- Content area -->
-    <div id="content">
+    <!-- Reader body: sidebar + viewer -->
+    <div id="reader-body">
 
-      <!-- Welcome screen -->
-      <div id="welcome">
-        <div class="welcome-inner">
-          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="welcome-icon">
-            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/>
-          </svg>
-          <h2>PDF Reader</h2>
-          <p class="welcome-sub">Open a PDF or add a folder to start your library</p>
-          <div class="welcome-btns">
-            <button type="button" id="btn-welcome-open">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
-              Open PDF
-            </button>
-            <button type="button" id="btn-welcome-folder">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-              Add Folder
-            </button>
+      <!-- Left sidebar -->
+      <aside id="reader-sidebar">
+        <div id="rsidebar-tabs">
+          <button type="button" class="rst active" data-rst="pages" title="Page Thumbnails">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            Pages
+          </button>
+          <button type="button" class="rst" data-rst="toc" title="Table of Contents">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+            TOC
+          </button>
+          <button type="button" class="rst" data-rst="bookmarks" title="Bookmarks">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            Bkmks
+          </button>
+          <button type="button" class="rst" data-rst="notes" title="Annotations &amp; Notes">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>
+            Notes
+          </button>
+          <button type="button" class="rst" data-rst="favorites" title="Favorites">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Favs
+          </button>
+        </div>
+
+        <div id="rsidebar-content">
+          <div id="spanel-pages" class="spanel active">
+            <div id="pages-thumb-list"></div>
           </div>
-          <div id="recent-welcome"></div>
+          <div id="spanel-toc" class="spanel">
+            <div id="toc-tree"><p class="empty-msg">Open a PDF to see its table of contents.</p></div>
+          </div>
+          <div id="spanel-bookmarks" class="spanel">
+            <div class="spanel-header">
+              <span>Bookmarks</span>
+              <button type="button" id="btn-rs-add-bookmark" title="Bookmark current page">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </button>
+            </div>
+            <div id="bookmarks-list"><p class="empty-msg">No bookmarks yet.</p></div>
+          </div>
+          <div id="spanel-notes" class="spanel">
+            <div class="spanel-header"><span>Annotations</span></div>
+            <div id="notes-list"><p class="empty-msg">No annotations yet.</p></div>
+          </div>
+          <div id="spanel-favorites" class="spanel">
+            <div class="spanel-header"><span>Favorites</span></div>
+            <div id="favorites-list"><p class="empty-msg">No favorites yet.</p></div>
+          </div>
+        </div>
+
+        <div id="sidebar-resizer" title="Drag to resize"></div>
+      </aside>
+
+      <!-- Viewer area -->
+      <div id="viewer-wrap">
+        <div id="viewer">
+          <div id="welcome-reader">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+            <p>Open a PDF to start reading</p>
+            <div class="wr-btns">
+              <button type="button" id="btn-wr-open">Open PDF</button>
+              <button type="button" id="btn-wr-home">Go to Library</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- PDF Viewer -->
-      <div id="viewer" class="hidden">
-        <canvas id="pdf-canvas"></canvas>
-      </div>
+    </div><!-- /#reader-body -->
 
+    <!-- Status bar -->
+    <div id="status-bar">
+      <span id="sb-page">—</span>
+      <span class="sb-sep">|</span>
+      <span id="sb-zoom">—</span>
+      <span class="sb-sep">|</span>
+      <span id="sb-progress">—</span>
+      <span class="sb-sep">|</span>
+      <span id="sb-mode">—</span>
+      <div class="sb-spacer"></div>
+      <span id="sb-annots"></span>
+      <span id="sb-file"></span>
     </div>
+
+  </div><!-- /#reader-screen -->
+
+</div><!-- /#app -->
+
+<!-- Note input popup -->
+<div id="note-popup" class="hidden">
+  <div class="note-popup-header">Add Note</div>
+  <textarea id="note-text" placeholder="Type your note…" rows="4"></textarea>
+  <div class="note-popup-btns">
+    <button type="button" id="btn-note-save">Save</button>
+    <button type="button" id="btn-note-cancel">Cancel</button>
   </div>
 </div>
+
 </body>
 </html>
